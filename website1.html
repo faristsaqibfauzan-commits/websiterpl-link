@@ -1,0 +1,3735 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+
+<!-- Agar responsive di HP -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>XI RPL — Class Website</title>
+
+<!-- =====================================================
+     FONT
+     ===================================================== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
+
+<!-- ICON -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+<style>
+
+/* =====================================================
+   CSS
+   SEMUA CSS WEBSITE ADA DI SINI
+   ===================================================== */
+
+:root{
+    --blue:#2457ff;
+    --blue-dark:#1237b9;
+    --blue-soft:#eef3ff;
+    --white:#fff;
+    --black:#090a0d;
+    --gray:#737782;
+    --line:rgba(18,22,35,.12);
+
+    --shadow:0 24px 70px rgba(10,20,60,.12);
+
+    --ease:cubic-bezier(.22,1,.36,1);
+}
+
+
+/* =====================================================
+   RESET
+   ===================================================== */
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+html{
+    scroll-behavior:smooth;
+
+    /* Scroll per section */
+    scroll-snap-type:y mandatory;
+}
+
+body{
+    font-family:"Montserrat",Arial,sans-serif;
+
+    color:var(--black);
+
+    background:#fff;
+
+    overflow-x:hidden;
+}
+
+a{
+    color:inherit;
+    text-decoration:none;
+}
+
+button{
+    font:inherit;
+}
+
+
+/* =====================================================
+   LOADING SCREEN
+   ===================================================== */
+
+.loader{
+
+    position:fixed;
+
+    inset:0;
+
+    z-index:9999;
+
+    background:#fff;
+
+    display:grid;
+
+    place-items:center;
+
+    align-content:center;
+
+    gap:18px;
+
+    transition:
+        opacity .8s var(--ease),
+        visibility .8s;
+}
+
+.loader.hide{
+
+    opacity:0;
+
+    visibility:hidden;
+
+    pointer-events:none;
+}
+
+.loader-logo{
+
+    font-size:clamp(34px,6vw,70px);
+
+    font-weight:900;
+
+    font-style:italic;
+
+    letter-spacing:-4px;
+}
+
+.loader-line{
+
+    width:150px;
+
+    height:3px;
+
+    background:#e7e9ef;
+
+    overflow:hidden;
+}
+
+.loader-line span{
+
+    display:block;
+
+    width:100%;
+
+    height:100%;
+
+    background:var(--blue);
+
+    transform:translateX(-100%);
+
+    animation:load 1.5s var(--ease) forwards;
+}
+
+@keyframes load{
+
+    to{
+        transform:translateX(0);
+    }
+
+}
+
+
+/* =====================================================
+   NAVBAR
+   ===================================================== */
+
+.navbar{
+
+    position:fixed;
+
+    z-index:1000;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:78px;
+
+    padding:0 5vw;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    color:#fff;
+
+    transition:
+        background .45s var(--ease),
+        color .45s var(--ease),
+        box-shadow .45s var(--ease);
+}
+
+
+/* Navbar ketika scroll */
+
+.navbar.scrolled{
+
+    background:rgba(255,255,255,.88);
+
+    color:var(--black);
+
+    backdrop-filter:blur(18px);
+
+    box-shadow:
+        0 10px 35px rgba(0,0,0,.07);
+}
+
+
+/* Logo */
+
+.brand{
+
+    font-size:20px;
+
+    font-weight:900;
+
+    font-style:italic;
+
+    letter-spacing:-1px;
+}
+
+
+/* Menu */
+
+.nav-links{
+
+    display:flex;
+
+    gap:30px;
+
+    align-items:center;
+}
+
+.nav-link{
+
+    position:relative;
+
+    font-size:10px;
+
+    font-weight:800;
+
+    letter-spacing:1px;
+
+    opacity:.65;
+
+    transition:
+        opacity .3s,
+        transform .3s;
+}
+
+.nav-link:hover,
+.nav-link.active{
+
+    opacity:1;
+}
+
+
+/* Garis bawah menu */
+
+.nav-link::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    bottom:-8px;
+
+    width:100%;
+
+    height:2px;
+
+    background:currentColor;
+
+    transform:scaleX(0);
+
+    transform-origin:right;
+
+    transition:
+        transform .35s var(--ease);
+}
+
+.nav-link.active::after{
+
+    transform:scaleX(1);
+
+    transform-origin:left;
+}
+
+
+/* Tombol kanan */
+
+.nav-button{
+
+    background:#fff;
+
+    color:var(--blue);
+
+    padding:11px 19px;
+
+    border-radius:100px;
+
+    font-size:9px;
+
+    font-weight:900;
+
+    letter-spacing:1px;
+
+    box-shadow:
+        0 8px 24px rgba(0,0,0,.15);
+}
+
+.navbar.scrolled .nav-button{
+
+    background:var(--blue);
+
+    color:#fff;
+}
+
+
+/* Hamburger */
+
+.menu-toggle{
+
+    display:none;
+
+    border:0;
+
+    background:transparent;
+
+    color:currentColor;
+
+    width:40px;
+
+    height:40px;
+
+    cursor:pointer;
+}
+
+.menu-toggle span{
+
+    display:block;
+
+    width:22px;
+
+    height:2px;
+
+    margin:5px auto;
+
+    background:currentColor;
+}
+
+
+/* =====================================================
+   PROGRESS BAR
+   ===================================================== */
+
+.progress-bar{
+
+    position:fixed;
+
+    z-index:1200;
+
+    left:0;
+
+    top:0;
+
+    height:3px;
+
+    width:0;
+
+    background:#fff;
+
+    transform-origin:left;
+
+    mix-blend-mode:difference;
+}
+
+
+/* =====================================================
+   GENERAL SECTION
+   ===================================================== */
+
+.section{
+
+    position:relative;
+
+    min-height:100vh;
+
+    scroll-snap-align:start;
+
+    scroll-snap-stop:always;
+
+    overflow:hidden;
+}
+
+
+/* Nomor slide */
+
+.section-number{
+
+    position:absolute;
+
+    top:105px;
+
+    right:5vw;
+
+    font-size:11px;
+
+    font-weight:900;
+
+    letter-spacing:2px;
+
+    color:var(--blue);
+}
+
+.light-number{
+
+    color:rgba(255,255,255,.7);
+}
+
+
+/* Label kecil */
+
+.eyebrow{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:7px 14px;
+
+    border:1px solid rgba(255,255,255,.35);
+
+    border-radius:100px;
+
+    font-size:9px;
+
+    font-weight:800;
+
+    letter-spacing:1.5px;
+
+    text-transform:uppercase;
+
+    backdrop-filter:blur(8px);
+}
+
+.eyebrow.blue{
+
+    color:var(--blue);
+
+    border-color:rgba(36,87,255,.16);
+
+    background:var(--blue-soft);
+}
+
+
+/* =====================================================
+   ANIMATION REVEAL
+   ===================================================== */
+
+.reveal{
+
+    opacity:0;
+
+    transform:translateY(35px);
+
+    transition:
+        opacity 1s var(--ease),
+        transform 1s var(--ease);
+}
+
+.is-visible .reveal{
+
+    opacity:1;
+
+    transform:translateY(0);
+}
+
+
+/* =====================================================
+   SLIDE 1
+   HOME
+   ===================================================== */
+
+.hero{
+
+    display:grid;
+
+    place-items:center;
+
+    color:#fff;
+
+    text-align:center;
+
+    background:#07122f;
+}
+
+
+/*
+==========================================================
+EDIT FOTO BACKGROUND SLIDE 1 DI SINI
+
+Ganti:
+
+d:\Downloads\rpl1.jpeg
+
+dengan nama foto kamu.
+==========================================================
+*/
+
+.hero-bg{
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+        linear-gradient(
+            120deg,
+            rgba(19,59,220,.65),
+            rgba(36,87,255,.22)
+        ),
+
+        url("rpl01.jpg")
+        center/cover
+        no-repeat;
+
+    transform:scale(1.05);
+
+    transition:
+        transform 2s var(--ease);
+}
+
+
+.hero-overlay{
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+        linear-gradient(
+            180deg,
+            rgba(9,21,65,.15),
+            rgba(36,87,255,.72) 62%,
+            rgba(255,255,255,.92) 100%
+        );
+}
+
+
+.hero-glow{
+
+    position:absolute;
+
+    width:60vw;
+
+    height:60vw;
+
+    border-radius:50%;
+
+    background:
+        rgba(69,118,255,.22);
+
+    filter:blur(100px);
+}
+
+
+.hero-content{
+
+    position:relative;
+
+    z-index:2;
+
+    width:min(900px,90%);
+
+    padding-top:55px;
+}
+
+
+/* Judul */
+
+.hero h1{
+
+    margin-top:24px;
+
+    font-size:
+        clamp(
+            58px,
+            9.7vw,
+            145px
+        );
+
+    line-height:.82;
+
+    letter-spacing:-7px;
+
+    font-weight:900;
+
+    font-style:italic;
+
+    text-transform:uppercase;
+}
+
+.hero h1 em{
+
+    color:#fff;
+
+    font-style:inherit;
+}
+
+
+/* Subtitle */
+
+.hero-subtitle{
+
+    margin-top:25px;
+
+    font-size:12px;
+
+    font-weight:700;
+
+    letter-spacing:4px;
+}
+
+
+/* Tombol */
+
+.hero-actions{
+
+    margin-top:30px;
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:10px;
+}
+
+.btn{
+
+    min-width:125px;
+
+    padding:14px 18px;
+
+    border-radius:100px;
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:10px;
+
+    font-size:9px;
+
+    font-weight:900;
+
+    letter-spacing:1px;
+
+    transition:
+        transform .35s var(--ease),
+        box-shadow .35s,
+        background .35s;
+}
+
+.btn:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:
+        0 14px 30px rgba(0,0,0,.18);
+}
+
+.btn-light{
+
+    color:var(--blue);
+
+    background:#fff;
+}
+
+.btn-glass{
+
+    color:#fff;
+
+    background:
+        rgba(255,255,255,.13);
+
+    border:
+        1px solid rgba(255,255,255,.35);
+
+    backdrop-filter:blur(10px);
+}
+
+
+/* Scroll indicator */
+
+.scroll-indicator{
+
+    position:absolute;
+
+    bottom:25px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    z-index:3;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    font-size:8px;
+
+    font-weight:800;
+
+    letter-spacing:2px;
+
+    opacity:.75;
+}
+
+.scroll-line{
+
+    width:55px;
+
+    height:1px;
+
+    background:currentColor;
+}
+
+
+/* =====================================================
+   SLIDE 2
+   ABOUT RPL
+   ===================================================== */
+
+.about{
+
+    display:grid;
+
+    align-items:center;
+
+    background:
+
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(36,87,255,.07),
+            transparent 30%
+        ),
+
+        #fff;
+}
+
+.about-wrap{
+
+    width:min(1200px,90%);
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:.75fr 1.25fr;
+
+    gap:8vw;
+
+    align-items:center;
+}
+
+
+/* Judul */
+
+.about-heading h2{
+
+    margin-top:20px;
+
+    font-size:
+        clamp(
+            50px,
+            7vw,
+            95px
+        );
+
+    line-height:.86;
+
+    font-style:italic;
+
+    font-weight:900;
+
+    letter-spacing:-5px;
+}
+
+.about-heading h2 em{
+
+    color:var(--blue);
+}
+
+
+/* Isi teks */
+
+.about-text{
+
+    font-size:14px;
+
+    line-height:1.9;
+
+    color:#565b67;
+}
+
+.about-text p+p{
+
+    margin-top:18px;
+}
+
+.about-text strong{
+
+    color:var(--blue);
+}
+
+
+/* =====================================================
+   SLIDE 3
+   GALLERY
+   ===================================================== */
+
+.gallery{
+
+    background:var(--blue);
+
+    color:#fff;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+}
+
+
+/* Judul gallery */
+
+.gallery-head{
+
+    width:min(1200px,90%);
+
+    margin:
+        0 auto
+        38px;
+}
+
+.gallery-head h2{
+
+    margin-top:20px;
+
+    font-size:
+        clamp(
+            42px,
+            6vw,
+            80px
+        );
+
+    line-height:.9;
+
+    font-style:italic;
+
+    font-weight:900;
+
+    letter-spacing:-5px;
+}
+
+.gallery-head p{
+
+    margin-top:12px;
+
+    font-size:12px;
+
+    opacity:.72;
+}
+
+
+/* Container foto */
+
+.gallery-track{
+
+    display:flex;
+
+    gap:15px;
+
+    overflow-x:auto;
+
+    padding:
+        10px
+        5vw
+        35px;
+
+    cursor:grab;
+
+    scrollbar-width:none;
+
+    scroll-behavior:smooth;
+
+    touch-action:pan-x;
+}
+
+.gallery-track::-webkit-scrollbar{
+
+    display:none;
+}
+
+.gallery-track.dragging{
+
+    cursor:grabbing;
+
+    scroll-behavior:auto;
+}
+
+
+/* Card foto */
+
+.gallery-card{
+
+    flex:
+        0 0
+        clamp(
+            220px,
+            26vw,
+            330px
+        );
+
+    height:
+        clamp(
+            270px,
+            31vw,
+            380px
+        );
+
+    border-radius:25px;
+
+    overflow:hidden;
+
+    position:relative;
+
+    box-shadow:
+        0 20px 50px
+        rgba(0,0,0,.2);
+}
+
+.gallery-card::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+        linear-gradient(
+            180deg,
+            transparent 50%,
+            rgba(0,0,0,.65)
+        );
+
+    pointer-events:none;
+}
+
+
+/* FOTO GALLERY */
+
+.gallery-card img{
+
+    width:100%;
+
+    height:100%;
+
+    display:block;
+
+    object-fit:cover;
+
+    transition:
+        transform .8s var(--ease);
+}
+
+.gallery-card:hover img{
+
+    transform:scale(1.07);
+}
+
+
+/* Tulisan foto */
+
+.gallery-caption{
+
+    position:absolute;
+
+    z-index:2;
+
+    bottom:20px;
+
+    left:20px;
+
+    right:20px;
+
+    font-size:10px;
+
+    font-weight:800;
+
+    letter-spacing:1px;
+}
+
+.gallery-caption span{
+
+    opacity:.55;
+
+    margin-right:10px;
+}
+
+
+/* Petunjuk */
+
+.gallery-hint{
+
+    align-self:center;
+
+    display:flex;
+
+    gap:12px;
+
+    align-items:center;
+
+    font-size:8px;
+
+    font-weight:800;
+
+    letter-spacing:2px;
+
+    opacity:.7;
+}
+
+
+/* =====================================================
+   SLIDE 4
+   STRUKTUR KELAS
+   ===================================================== */
+
+.structure{
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    background:#f7f8fb;
+}
+
+.structure-head{
+
+    width:min(1200px,90%);
+
+    margin:
+        0 auto
+        30px;
+}
+
+.structure-head h2{
+
+    margin-top:20px;
+
+    font-size:
+        clamp(
+            40px,
+            6vw,
+            75px
+        );
+
+    line-height:.86;
+
+    font-style:italic;
+
+    font-weight:900;
+
+    letter-spacing:-5px;
+}
+
+.structure-head h2 em{
+
+    color:var(--blue);
+}
+
+.structure-head p{
+
+    color:var(--gray);
+
+    font-size:12px;
+
+    margin-top:10px;
+}
+
+
+/* Struktur */
+
+.org-chart{
+
+    width:min(1200px,90%);
+
+    margin:0 auto;
+}
+
+.org-row{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:12px;
+}
+
+
+/* Box orang */
+
+.person{
+
+    position:relative;
+
+    min-width:190px;
+
+    padding:18px 22px;
+
+    border-radius:17px;
+
+    background:#fff;
+
+    border:
+        1px solid var(--line);
+
+    box-shadow:
+        0 12px 30px
+        rgba(30,40,70,.06);
+
+    text-align:center;
+
+    transition:
+        transform .35s var(--ease),
+        box-shadow .35s;
+}
+
+.person:hover{
+
+    transform:translateY(-6px);
+
+    box-shadow:
+        0 22px 45px
+        rgba(30,40,70,.13);
+}
+
+
+/* Wali kelas */
+
+.person.leader{
+
+    min-width:250px;
+
+    color:#fff;
+
+    background:var(--blue);
+
+    border-color:var(--blue);
+}
+
+
+/* Jabatan */
+
+.role{
+
+    display:block;
+
+    color:var(--blue);
+
+    font-size:8px;
+
+    font-weight:900;
+
+    letter-spacing:1.4px;
+
+    margin-bottom:7px;
+}
+
+.leader .role{
+
+    color:
+        rgba(255,255,255,.65);
+}
+
+
+/* Nama */
+
+.person strong{
+
+    display:block;
+
+    font-size:12px;
+
+    font-weight:800;
+}
+
+
+/* Garis */
+
+.connector.vertical{
+
+    width:1px;
+
+    height:24px;
+
+    background:#b9bfce;
+
+    margin:0 auto;
+}
+
+.cards-row{
+
+    flex-wrap:wrap;
+}
+
+
+/* =====================================================
+   SLIDE 5
+   STUDENTS
+   ===================================================== */
+
+.students{
+
+    display:grid;
+
+    place-items:center;
+
+    color:#fff;
+
+    text-align:center;
+
+    background:#071330;
+}
+
+
+/* Background */
+
+.students-bg{
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+        linear-gradient(
+            120deg,
+            rgba(10,34,130,.85),
+            rgba(36,87,255,.4)
+        ),
+
+        url("foto-kelas.jpg")
+        center/cover
+        no-repeat;
+}
+
+
+.students-overlay{
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+        radial-gradient(
+            circle at center,
+            rgba(36,87,255,.2),
+            rgba(2,8,30,.72)
+        );
+}
+
+
+.students-content{
+
+    position:relative;
+
+    z-index:2;
+
+    width:min(900px,90%);
+
+    padding-top:50px;
+}
+
+
+/* Judul */
+
+.students-head h2{
+
+    margin-top:20px;
+
+    font-size:
+        clamp(
+            45px,
+            7vw,
+            90px
+        );
+
+    line-height:.86;
+
+    font-style:italic;
+
+    font-weight:900;
+
+    letter-spacing:-5px;
+}
+
+.students-head p{
+
+    margin-top:14px;
+
+    font-size:11px;
+
+    letter-spacing:1px;
+
+    opacity:.7;
+}
+
+
+/* Statistik */
+
+.student-stats{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:
+        clamp(
+            25px,
+            6vw,
+            80px
+        );
+
+    margin:
+        38px auto
+        25px;
+}
+
+
+/* Statistik */
+
+.stat{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+}
+
+
+/* Angka */
+
+.stat>strong{
+
+    margin-top:5px;
+
+    font-size:45px;
+
+    line-height:1;
+
+    font-weight:900;
+
+    font-style:italic;
+}
+
+
+/* Label */
+
+.stat>span{
+
+    margin-top:7px;
+
+    font-size:8px;
+
+    font-weight:800;
+
+    letter-spacing:1.5px;
+
+    opacity:.65;
+}
+
+
+/* Total */
+
+.stat.total{
+
+    padding:24px;
+
+    min-width:150px;
+
+    border:
+        1px solid
+        rgba(255,255,255,.25);
+
+    border-radius:25px;
+
+    background:
+        rgba(255,255,255,.08);
+
+    backdrop-filter:blur(12px);
+}
+
+.stat.total>strong{
+
+    font-size:65px;
+}
+
+
+/* Siluet */
+
+.silhouette{
+
+    display:flex;
+
+    gap:0;
+
+    color:
+        rgba(255,255,255,.75);
+
+    font-size:28px;
+}
+
+
+/* =====================================================
+   INSTAGRAM
+   ===================================================== */
+
+.instagram{
+
+    width:min(430px,100%);
+
+    margin:
+        25px auto
+        0;
+
+    padding:14px 18px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+    text-align:left;
+
+    border-radius:18px;
+
+    border:
+        1px solid
+        rgba(255,255,255,.22);
+
+    background:
+        rgba(255,255,255,.1);
+
+    backdrop-filter:blur(15px);
+
+    transition:
+        transform .4s var(--ease),
+        background .4s,
+        box-shadow .4s;
+}
+
+.instagram:hover{
+
+    transform:
+        translateY(-5px)
+        scale(1.01);
+
+    background:
+        rgba(255,255,255,.16);
+
+    box-shadow:
+        0 20px 50px
+        rgba(0,0,0,.22);
+}
+
+
+/* Icon Instagram */
+
+.instagram-icon{
+
+    width:45px;
+
+    height:45px;
+
+    border-radius:14px;
+
+    display:grid;
+
+    place-items:center;
+
+    font-size:22px;
+
+    background:#fff;
+
+    color:var(--blue);
+}
+
+
+.instagram small{
+
+    display:block;
+
+    font-size:7px;
+
+    font-weight:800;
+
+    letter-spacing:1.2px;
+
+    opacity:.65;
+}
+
+.instagram strong{
+
+    display:block;
+
+    margin-top:3px;
+
+    font-size:12px;
+}
+
+.external{
+
+    margin-left:auto;
+
+    opacity:.7;
+}
+
+
+/* =====================================================
+   THANK YOU
+   ===================================================== */
+
+.thank-you{
+
+    margin-top:50px;
+}
+
+.thank-you>span{
+
+    font-size:8px;
+
+    font-weight:800;
+
+    letter-spacing:2px;
+
+    opacity:.55;
+}
+
+.thank-you h2{
+
+    margin-top:10px;
+
+    font-size:
+        clamp(
+            42px,
+            6vw,
+            70px
+        );
+
+    line-height:.9;
+
+    font-style:italic;
+
+    font-weight:900;
+
+    letter-spacing:-4px;
+}
+
+.thank-you p{
+
+    margin-top:9px;
+
+    font-size:10px;
+
+    opacity:.55;
+}
+
+
+/* =====================================================
+   ANIMASI KLIK
+   ===================================================== */
+
+.click-ripple{
+
+    position:fixed;
+
+    z-index:9998;
+
+    width:10px;
+
+    height:10px;
+
+    border-radius:50%;
+
+    pointer-events:none;
+
+    background:
+        rgba(255,255,255,.65);
+
+    transform:
+        translate(-50%,-50%)
+        scale(0);
+
+    animation:
+        ripple .65s var(--ease)
+        forwards;
+}
+
+@keyframes ripple{
+
+    0%{
+
+        opacity:.8;
+
+        transform:
+            translate(-50%,-50%)
+            scale(0);
+    }
+
+    100%{
+
+        opacity:0;
+
+        transform:
+            translate(-50%,-50%)
+            scale(25);
+    }
+}
+
+
+/* =====================================================
+   RESPONSIVE HP
+   ===================================================== */
+
+@media(max-width:800px){
+
+    html{
+
+        scroll-snap-type:y proximity;
+    }
+
+
+    /* Navbar */
+
+    .navbar{
+
+        height:68px;
+
+        padding:
+            0 6vw;
+    }
+
+    .nav-links,
+    .nav-button{
+
+        display:none;
+    }
+
+    .menu-toggle{
+
+        display:block;
+    }
+
+
+    /* Mobile menu */
+
+    .nav-links.open{
+
+        display:flex;
+
+        position:absolute;
+
+        top:68px;
+
+        left:0;
+
+        width:100%;
+
+        padding:25px 6vw;
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+        gap:22px;
+
+        color:var(--black);
+
+        background:
+            rgba(255,255,255,.95);
+
+        backdrop-filter:blur(18px);
+
+        box-shadow:
+            0 20px 30px
+            rgba(0,0,0,.08);
+    }
+
+
+    /* Hero */
+
+    .hero h1{
+
+        letter-spacing:-4px;
+
+        font-size:
+            clamp(
+                47px,
+                14vw,
+                80px
+            );
+    }
+
+    .hero-subtitle{
+
+        font-size:9px;
+
+        letter-spacing:2px;
+    }
+
+    .hero-actions{
+
+        flex-direction:column;
+
+        align-items:center;
+    }
+
+    .btn{
+
+        width:180px;
+    }
+
+
+    /* About */
+
+    .about{
+
+        padding:
+            100px
+            0
+            60px;
+    }
+
+    .about-wrap{
+
+        grid-template-columns:1fr;
+
+        gap:35px;
+    }
+
+    .about-heading h2{
+
+        letter-spacing:-3px;
+    }
+
+    .about-text{
+
+        font-size:12px;
+
+        line-height:1.8;
+    }
+
+
+    /* Gallery */
+
+    .gallery{
+
+        padding:
+            100px
+            0
+            60px;
+    }
+
+    .gallery-card{
+
+        flex-basis:75vw;
+
+        height:52vh;
+    }
+
+
+    /* Structure */
+
+    .structure{
+
+        padding:
+            100px
+            0
+            60px;
+
+        overflow-y:auto;
+    }
+
+    .org-chart{
+
+        width:90%;
+    }
+
+    .main-row,
+    .cards-row{
+
+        display:grid;
+
+        grid-template-columns:1fr;
+
+        width:min(350px,100%);
+
+        margin:auto;
+    }
+
+    .person,
+    .person.leader{
+
+        min-width:0;
+
+        width:100%;
+    }
+
+
+    /* Students */
+
+    .student-stats{
+
+        gap:12px;
+    }
+
+    .stat>strong{
+
+        font-size:32px;
+    }
+
+    .stat.total{
+
+        min-width:115px;
+
+        padding:18px 10px;
+    }
+
+    .stat.total>strong{
+
+        font-size:48px;
+    }
+
+    .silhouette{
+
+        font-size:20px;
+    }
+
+    .thank-you{
+
+        margin-top:35px;
+    }
+
+    .section-number{
+
+        top:82px;
+
+        right:6vw;
+    }
+
+}
+
+
+/* =====================================================
+   REDUCE MOTION
+   ===================================================== */
+
+@media(prefers-reduced-motion:reduce){
+
+    *{
+
+        scroll-behavior:auto!important;
+
+        animation-duration:.01ms!important;
+
+        transition-duration:.01ms!important;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     LOADING SCREEN
+     ===================================================== -->
+
+<div class="loader" id="loader">
+
+    <div class="loader-logo">
+        XI RPL
+    </div>
+
+    <div class="loader-line">
+        <span></span>
+    </div>
+
+</div>
+
+
+<!-- Progress scroll -->
+
+<div
+    class="progress-bar"
+    id="progressBar">
+</div>
+
+
+<!-- =====================================================
+     NAVBAR
+     ===================================================== -->
+
+<header
+    class="navbar"
+    id="navbar">
+
+    <a
+        href="#home"
+        class="brand">
+
+        XI.RPL
+
+    </a>
+
+
+    <nav class="nav-links">
+
+        <a
+            href="#home"
+            class="nav-link active">
+
+            HOME
+
+        </a>
+
+        <a
+            href="#about"
+            class="nav-link">
+
+            ABOUT
+
+        </a>
+
+        <a
+            href="#gallery"
+            class="nav-link">
+
+            GALLERY
+
+        </a>
+
+        <a
+            href="#structure"
+            class="nav-link">
+
+            STRUCTURE
+
+        </a>
+
+        <a
+            href="#students"
+            class="nav-link">
+
+            STUDENTS
+
+        </a>
+
+    </nav>
+
+
+    <a
+        href="#students"
+        class="nav-button magnetic">
+
+        CLASS
+
+    </a>
+
+
+    <!-- Menu HP -->
+
+    <button
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Buka menu">
+
+        <span></span>
+
+        <span></span>
+
+        <span></span>
+
+    </button>
+
+</header>
+
+
+
+<main>
+
+
+<!-- =====================================================
+     SLIDE 1
+     HOME
+     ===================================================== -->
+
+<section
+    class="section hero"
+    id="home">
+
+
+    <!--
+    =====================================================
+    EDIT FOTO BACKGROUND SLIDE 1 DI SINI
+
+    Foto harus berada satu folder dengan index.html
+
+    Contoh:
+
+    index.html
+    foto-kelas.jpg
+
+    Kalau nama foto kamu adalah:
+    kelas.jpg
+
+    maka ubah:
+
+    url("foto-kelas.jpg")
+
+    menjadi:
+
+    url("kelas.jpg")
+    =====================================================
+    -->
+
+    <div class="hero-bg"></div>
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-glow"></div>
+
+
+    <div
+        class="hero-content reveal">
+
+
+        <span class="eyebrow">
+
+            WELCOME TO • XI RPL
+
+        </span>
+
+
+        <!--
+        EDIT JUDUL UTAMA DI SINI
+        -->
+
+        <h1>
+
+            WELCOME<br>
+
+            TO <em>XI RPL</em>
+
+        </h1>
+
+
+        <p class="hero-subtitle">
+
+            REKAYASA PERANGKAT LUNAK
+
+        </p>
+
+
+        <div class="hero-actions">
+
+
+            <a
+                href="#about"
+                class="btn btn-light magnetic">
+
+                <span>
+                    THE CLASS
+                </span>
+
+                <i
+                    class="fa-solid fa-arrow-down">
+                </i>
+
+            </a>
+
+
+            <a
+                href="#gallery"
+                class="btn btn-glass magnetic">
+
+                <span>
+                    MOMENTS
+                </span>
+
+                <i
+                    class="fa-solid fa-images">
+                </i>
+
+            </a>
+
+
+        </div>
+
+
+    </div>
+
+
+    <div class="scroll-indicator">
+
+        <span>
+            SCROLL TO EXPLORE
+        </span>
+
+        <div class="scroll-line"></div>
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =====================================================
+     SLIDE 2
+     ABOUT RPL
+     ===================================================== -->
+
+<section
+    class="section about"
+    id="about">
+
+
+    <div class="section-number">
+
+        02
+
+    </div>
+
+
+    <div class="about-wrap">
+
+
+        <div class="about-heading reveal">
+
+
+            <span class="eyebrow blue">
+
+                WHO WE ARE
+
+            </span>
+
+
+            <h2>
+
+                ABOUT<br>
+
+                <em>RPL</em>
+
+            </h2>
+
+
+        </div>
+
+
+
+        <div class="about-text reveal">
+
+
+            <p>
+
+                <strong>
+                    Rekayasa Perangkat Lunak (RPL)
+                </strong>
+
+                adalah bidang ilmu komputer yang berfokus pada proses perancangan, pengembangan, pengujian, dan pemeliharaan perangkat lunak dengan prinsip rekayasa yang sistematis, terstruktur, dan terukur. Tujuan utamanya adalah menghasilkan perangkat lunak yang berkualitas tinggi, sesuai kebutuhan pengguna, serta mampu beradaptasi dengan perkembangan teknologi yang terus berubah.
+
+            </p>
+
+
+            <p>
+
+                Dalam praktiknya, RPL tidak hanya menekankan pada kemampuan menulis kode, tetapi juga mencakup analisis kebutuhan, desain sistem, manajemen proyek, serta dokumentasi yang baik. Hal ini penting agar perangkat lunak yang dibuat tidak hanya berfungsi dengan benar, tetapi juga mudah dipahami, diperbaiki, dan dikembangkan lebih lanjut oleh tim lain di masa depan.
+
+            </p>
+
+
+            <p>
+
+                Dengan adanya RPL, perangkat lunak dapat dibangun secara lebih efisien, aman, dan terjamin kualitasnya. Bidang ini juga membuka peluang besar bagi para pelajar maupun profesional untuk berkarier di dunia teknologi, karena hampir semua aspek kehidupan modern kini bergantung pada perangkat lunak, mulai dari pendidikan, bisnis, kesehatan, hingga hiburan.
+
+            </p>
+
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =====================================================
+     SLIDE 3
+     GALLERY
+     ===================================================== -->
+
+<section
+    class="section gallery"
+    id="gallery">
+
+
+    <div
+        class="section-number light-number">
+
+        03
+
+    </div>
+
+
+    <div class="gallery-head reveal">
+
+
+        <span class="eyebrow">
+
+            OUR MEMORIES
+
+        </span>
+
+
+        <h2>
+
+            GALLERY
+            <em>MOMENTS</em>
+
+        </h2>
+
+
+        <p>
+
+            Kumpulan kenangan berharga yang kami lalui bersama.
+
+        </p>
+
+
+    </div>
+
+
+
+    <!--
+    =====================================================
+    GALLERY
+
+    Foto harus berada di folder yang sama:
+
+    gallery-1.jpg
+    gallery-2.jpg
+    gallery-3.jpg
+    gallery-4.jpg
+    gallery-5.jpg
+    gallery-6.jpg
+
+    Kamu bebas mengganti nama file,
+    tetapi src="" juga harus diganti.
+    =====================================================
+    -->
+
+    <div
+        class="gallery-track"
+        id="galleryTrack">
+
+
+        <!-- FOTO 1 -->
+
+        <article class="gallery-card">
+
+            <img
+                src="rpl2.jpg"
+                alt="Gallery XI RPL 1">
+
+            <div class="gallery-caption">
+
+                <span>
+                    01
+                </span>
+
+                CLASS MOMENT
+
+            </div>
+
+        </article>
+
+
+
+        <!-- FOTO 2 -->
+
+        <article class="gallery-card">
+
+            <img
+                src="rpl3.jpg"
+                alt="Gallery XI RPL 2">
+
+            <div class="gallery-caption">
+
+                <span>
+                    02
+                </span>
+
+                CLASS MOMENT
+
+            </div>
+
+        </article>
+
+
+
+        <!-- FOTO 3 -->
+
+        <article class="gallery-card">
+
+            <img
+                src="rpl4.jpg"
+                alt="Gallery XI RPL 3">
+
+            <div class="gallery-caption">
+
+                <span>
+                    03
+                </span>
+
+                CLASS MOMENT
+
+            </div>
+
+        </article>
+
+
+
+        <!-- FOTO 4 -->
+
+        <article class="gallery-card">
+
+            <img
+                src="rpl02.jpg"
+                alt="Gallery XI RPL 4">
+
+            <div class="gallery-caption">
+
+                <span>
+                    04
+                </span>
+
+                CLASS MOMENT
+
+            </div>
+
+        </article>
+
+
+
+        <!-- FOTO 5 -->
+
+        <article class="gallery-card">
+
+            <img
+                src="rpl03.jpg"
+                alt="Gallery XI RPL 5">
+
+            <div class="gallery-caption">
+
+                <span>
+                    05
+                </span>
+
+                CLASS MOMENT
+
+            </div>
+
+        </article>
+
+
+
+        <!-- FOTO 6 -->
+
+        <article class="gallery-card">
+
+            <img
+                src="rpl04.jpg"
+                alt="Gallery XI RPL 6">
+
+            <div class="gallery-caption">
+
+                <span>
+                    06
+                </span>
+
+                CLASS MOMENT
+
+            </div>
+
+        </article>
+
+
+    </div>
+
+
+    <div class="gallery-hint">
+
+        <i
+            class="fa-solid fa-arrow-left">
+        </i>
+
+        SWIPE / DRAG
+
+        <i
+            class="fa-solid fa-arrow-right">
+        </i>
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =====================================================
+     SLIDE 4
+     STRUKTUR KELAS
+     ===================================================== -->
+
+<section
+    class="section structure"
+    id="structure">
+
+
+    <div class="section-number">
+
+        04
+
+    </div>
+
+
+    <div class="structure-head reveal">
+
+
+        <span class="eyebrow blue">
+
+            OUR TEAM
+
+        </span>
+
+
+        <h2>
+
+            CLASS
+            <em>STRUCTURE</em>
+
+        </h2>
+
+
+        <p>
+
+            Struktur organisasi kelas XI RPL.
+
+        </p>
+
+
+    </div>
+
+
+
+    <div class="org-chart reveal">
+
+
+        <!-- =================================================
+             WALI KELAS
+
+             EDIT NAMA DI SINI
+             ================================================= -->
+
+        <div class="org-row">
+
+            <div class="person leader">
+
+                <span class="role">
+
+                    WALI KELAS
+
+                </span>
+
+                <strong>
+
+                    Pramudita Ardya Pratiwi S.Pd
+
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="connector vertical"></div>
+
+
+
+        <!-- =================================================
+             KETUA & WAKIL
+
+             EDIT NAMA DI SINI
+             ================================================= -->
+
+        <div class="org-row main-row">
+
+
+            <div class="person">
+
+                <span class="role">
+
+                    KETUA KELAS
+
+                </span>
+
+                <strong>
+
+                    Faris Tsaqib F
+
+                </strong>
+
+            </div>
+
+
+            <div class="person">
+
+                <span class="role">
+
+                    WAKIL KETUA
+
+                </span>
+
+                <strong>
+
+                    M. Artisandi G.P
+
+                </strong>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="connector vertical"></div>
+
+
+
+        <!-- =================================================
+             BAGIAN LAIN
+
+             EDIT NAMA DI SINI
+             ================================================= -->
+
+        <div class="org-row cards-row">
+
+
+            <!-- BENDAHARA -->
+
+            <div class="person">
+
+                <span class="role">
+
+                    BENDAHARA
+
+                </span>
+
+                <strong>
+
+                    Nadhir, Safa, Aqila
+
+                </strong>
+
+            </div>
+
+
+
+            <!-- SEKRETARIS -->
+
+            <div class="person">
+
+                <span class="role">
+
+                    SEKRETARIS
+
+                </span>
+
+                <strong>
+
+                    Aditya Pratama
+
+                </strong>
+
+            </div>
+
+
+
+            <!-- SEKSI AGAMA -->
+
+            <div class="person">
+
+                <span class="role">
+
+                    SEKSI AGAMA
+
+                </span>
+
+                <strong>
+
+                    Razan Sakha
+
+                </strong>
+
+            </div>
+
+
+
+            <!-- SEKSI OLAHRAGA -->
+
+            <div class="person">
+
+                <span class="role">
+
+                    SEKSI OLAHRAGA
+
+                </span>
+
+                <strong>
+
+                    Syaiful Ulum
+
+                </strong>
+
+            </div>
+
+
+
+            <!-- SEKSI KEBERSIHAN -->
+
+            <div class="person">
+
+                <span class="role">
+
+                    SEKSI KEBERSIHAN
+
+                </span>
+
+                <strong>
+
+                    Aditya Firdaus
+
+                </strong>
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =====================================================
+     SLIDE 5
+     STUDENTS
+     ===================================================== -->
+
+<section
+    class="section students"
+    id="students">
+
+
+    <!-- Background -->
+
+    <div class="students-bg"></div>
+
+    <div class="students-overlay"></div>
+
+
+    <div class="students-content">
+
+
+        <div class="students-head reveal">
+
+
+            <span class="eyebrow">
+
+                MEET THE CLASS
+
+            </span>
+
+
+            <h2>
+
+                OUR
+                <em>STUDENTS</em>
+
+            </h2>
+
+
+            <p>
+
+                20 students • 17 boys • 3 girls
+
+            </p>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             DATA SISWA
+
+             Kalau jumlah berubah tinggal edit angkanya.
+             ================================================= -->
+
+        <div class="student-stats reveal">
+
+
+            <!-- LAKI-LAKI -->
+
+            <div class="stat">
+
+
+                <div class="silhouette boys">
+
+                    <i
+                        class="fa-solid fa-person">
+                    </i>
+
+                    <i
+                        class="fa-solid fa-person">
+                    </i>
+
+                    <i
+                        class="fa-solid fa-person">
+                    </i>
+
+                </div>
+
+
+                <strong>
+
+                    17
+
+                </strong>
+
+
+                <span>
+
+                    LAKI-LAKI
+
+                </span>
+
+
+            </div>
+
+
+
+            <!-- TOTAL -->
+
+            <div class="stat total">
+
+                <strong>
+
+                    20
+
+                </strong>
+
+                <span>
+
+                    TOTAL STUDENTS
+
+                </span>
+
+            </div>
+
+
+
+            <!-- PEREMPUAN -->
+
+            <div class="stat">
+
+
+                <div class="silhouette girls">
+
+                    <i
+                        class="fa-solid fa-person-dress">
+                    </i>
+
+                    <i
+                        class="fa-solid fa-person-dress">
+                    </i>
+
+                    <i
+                        class="fa-solid fa-person-dress">
+                    </i>
+
+                </div>
+
+
+                <strong>
+
+                    3
+
+                </strong>
+
+
+                <span>
+
+                    PEREMPUAN
+
+                </span>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             INSTAGRAM KELAS
+
+             EDIT LINK DAN USERNAME DI SINI
+             ================================================= -->
+
+        <a
+            class="instagram magnetic reveal"
+
+            href="https://www.instagram.com/elvrpl.z0ne?igsh=MWo1OWdveGZ3ZW1yZQ=="
+
+            target="_blank"
+
+            rel="noopener noreferrer"
+        >
+
+
+            <span class="instagram-icon">
+
+                <i
+                    class="fa-brands fa-instagram">
+                </i>
+
+            </span>
+
+
+            <span>
+
+                <small>
+
+                    FOLLOW OUR CLASS
+
+                </small>
+
+
+                <strong>
+
+                    @elvrpl.z0ne
+
+                </strong>
+
+            </span>
+
+
+            <i
+                class="fa-solid fa-arrow-up-right-from-square external">
+            </i>
+
+
+        </a>
+
+
+
+        <!-- =================================================
+             THANK YOU
+             ================================================= -->
+
+        <div class="thank-you reveal">
+
+
+            <span>
+
+                END OF THE JOURNEY
+
+            </span>
+
+
+            <h2>
+
+                THANK
+                <em>YOU</em>
+
+            </h2>
+
+
+            <p>
+
+                XI RPL — One class, one story.
+
+            </p>
+
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+</main>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+     SEMUA JAVASCRIPT ADA DI SINI
+     ===================================================== -->
+
+<script>
+
+
+/* =====================================================
+   WEBSITE DIMUAT
+   ===================================================== */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    ()=>{
+
+
+        /* Ambil elemen */
+
+        const loader =
+            document.getElementById("loader");
+
+
+        const navbar =
+            document.getElementById("navbar");
+
+
+        const progressBar =
+            document.getElementById("progressBar");
+
+
+        const sections =
+            [
+                ...document.querySelectorAll(".section")
+            ];
+
+
+        const navLinks =
+            [
+                ...document.querySelectorAll(".nav-link")
+            ];
+
+
+        const menuToggle =
+            document.getElementById("menuToggle");
+
+
+        const navMenu =
+            document.querySelector(".nav-links");
+
+
+
+        /* =================================================
+           LOADING SCREEN
+           ================================================= */
+
+        window.addEventListener(
+            "load",
+            ()=>{
+
+
+                setTimeout(
+                    ()=>{
+
+                        loader.classList.add(
+                            "hide"
+                        );
+
+
+                        document
+                            .querySelector("#home")
+                            .classList.add(
+                                "is-visible"
+                            );
+
+
+                    },
+                    650
+                );
+
+
+            }
+        );
+
+
+
+        /* =================================================
+           DETEKSI SECTION
+           ================================================= */
+
+        const observer =
+            new IntersectionObserver(
+
+                entries=>{
+
+                    entries.forEach(
+                        entry=>{
+
+
+                            if(
+                                !entry.isIntersecting
+                            ){
+
+                                return;
+
+                            }
+
+
+                            /* Animasi */
+
+                            entry.target.classList.add(
+                                "is-visible"
+                            );
+
+
+                            /* ID section */
+
+                            const id =
+                                entry.target.id;
+
+
+                            /* Navbar active */
+
+                            navLinks.forEach(
+                                link=>{
+
+                                    link.classList.toggle(
+
+                                        "active",
+
+                                        link.getAttribute(
+                                            "href"
+                                        ) === `#${id}`
+
+                                    );
+
+                                }
+                            );
+
+
+                            /* Warna navbar */
+
+                            const darkSection =
+
+                                id === "home" ||
+
+                                id === "gallery" ||
+
+                                id === "students";
+
+
+                            navbar.classList.toggle(
+
+                                "scrolled",
+
+                                !darkSection
+
+                            );
+
+
+                        }
+                    );
+
+                },
+
+                {
+                    threshold:.48
+                }
+
+            );
+
+
+        sections.forEach(
+            section=>{
+
+                observer.observe(section);
+
+            }
+        );
+
+
+
+        /* =================================================
+           PROGRESS BAR
+           ================================================= */
+
+        function updateProgress(){
+
+
+            const scrollTop =
+                window.scrollY;
+
+
+            const maxScroll =
+
+                document.documentElement
+                .scrollHeight -
+
+                window.innerHeight;
+
+
+            const progress =
+
+                maxScroll > 0
+
+                ?
+
+                (
+                    scrollTop /
+                    maxScroll
+                ) * 100
+
+                :
+
+                0;
+
+
+            progressBar.style.width =
+                `${progress}%`;
+
+        }
+
+
+        window.addEventListener(
+
+            "scroll",
+
+            updateProgress,
+
+            {
+                passive:true
+            }
+
+        );
+
+
+        updateProgress();
+
+
+
+        /* =================================================
+           MOBILE MENU
+           ================================================= */
+
+        menuToggle.addEventListener(
+            "click",
+            ()=>{
+
+                navMenu.classList.toggle(
+                    "open"
+                );
+
+            }
+        );
+
+
+        navLinks.forEach(
+            link=>{
+
+                link.addEventListener(
+                    "click",
+                    ()=>{
+
+                        navMenu.classList.remove(
+                            "open"
+                        );
+
+                    }
+                );
+
+            }
+        );
+
+
+
+        /* =================================================
+           SMOOTH NAVIGATION
+           ================================================= */
+
+        document
+            .querySelectorAll(
+                'a[href^="#"]'
+            )
+            .forEach(
+                anchor=>{
+
+
+                    anchor.addEventListener(
+                        "click",
+                        event=>{
+
+
+                            const targetId =
+                                anchor.getAttribute(
+                                    "href"
+                                );
+
+
+                            const target =
+                                document.querySelector(
+                                    targetId
+                                );
+
+
+                            if(!target){
+
+                                return;
+
+                            }
+
+
+                            event.preventDefault();
+
+
+                            target.scrollIntoView({
+
+                                behavior:"smooth",
+
+                                block:"start"
+
+                            });
+
+
+                        }
+                    );
+
+
+                }
+            );
+
+
+
+        /* =================================================
+           GALLERY SWIPE / DRAG
+           ================================================= */
+
+        const slider =
+            document.getElementById(
+                "galleryTrack"
+            );
+
+
+        if(slider){
+
+
+            let isDown = false;
+
+            let startX = 0;
+
+            let scrollStart = 0;
+
+
+
+            /* Mouse / Touch mulai */
+
+            slider.addEventListener(
+                "pointerdown",
+                event=>{
+
+
+                    isDown = true;
+
+
+                    slider.classList.add(
+                        "dragging"
+                    );
+
+
+                    startX =
+                        event.clientX;
+
+
+                    scrollStart =
+                        slider.scrollLeft;
+
+
+                    if(
+                        slider.setPointerCapture
+                    ){
+
+                        slider.setPointerCapture(
+                            event.pointerId
+                        );
+
+                    }
+
+
+                }
+            );
+
+
+
+            /* Drag */
+
+            slider.addEventListener(
+                "pointermove",
+                event=>{
+
+
+                    if(!isDown){
+
+                        return;
+
+                    }
+
+
+                    const distance =
+
+                        event.clientX -
+                        startX;
+
+
+                    slider.scrollLeft =
+
+                        scrollStart -
+                        distance * 1.25;
+
+
+                }
+            );
+
+
+
+            /* Stop */
+
+            const stopDrag = ()=>{
+
+                isDown = false;
+
+                slider.classList.remove(
+                    "dragging"
+                );
+
+            };
+
+
+            slider.addEventListener(
+                "pointerup",
+                stopDrag
+            );
+
+
+            slider.addEventListener(
+                "pointercancel",
+                stopDrag
+            );
+
+
+            slider.addEventListener(
+                "pointerleave",
+                stopDrag
+            );
+
+
+
+            /* Mouse wheel menjadi horizontal */
+
+            slider.addEventListener(
+
+                "wheel",
+
+                event=>{
+
+
+                    if(
+
+                        Math.abs(
+                            event.deltaY
+                        )
+
+                        >
+
+                        Math.abs(
+                            event.deltaX
+                        )
+
+                    ){
+
+                        event.preventDefault();
+
+
+                        slider.scrollLeft +=
+                            event.deltaY;
+
+                    }
+
+
+                },
+
+                {
+                    passive:false
+                }
+
+            );
+
+        }
+
+
+
+        /* =================================================
+           MAGNETIC BUTTON
+           ================================================= */
+
+        const magneticItems =
+            document.querySelectorAll(
+                ".magnetic"
+            );
+
+
+        magneticItems.forEach(
+            item=>{
+
+
+                item.addEventListener(
+                    "mousemove",
+                    event=>{
+
+
+                        if(
+                            window.innerWidth < 800
+                        ){
+
+                            return;
+
+                        }
+
+
+                        const rect =
+                            item.getBoundingClientRect();
+
+
+                        const x =
+
+                            event.clientX -
+
+                            (
+                                rect.left +
+                                rect.width / 2
+                            );
+
+
+                        const y =
+
+                            event.clientY -
+
+                            (
+                                rect.top +
+                                rect.height / 2
+                            );
+
+
+                        item.style.transform =
+
+                            `translate(
+                                ${x*.12}px,
+                                ${y*.12}px
+                            )`;
+
+                    }
+                );
+
+
+                item.addEventListener(
+                    "mouseleave",
+                    ()=>{
+
+                        item.style.transform = "";
+
+                    }
+                );
+
+
+            }
+        );
+
+
+
+        /* =================================================
+           ANIMASI KLIK
+           ================================================= */
+
+        document.addEventListener(
+            "click",
+            event=>{
+
+
+                const target =
+                    event.target.closest(
+                        "a,button"
+                    );
+
+
+                if(!target){
+
+                    return;
+
+                }
+
+
+                const ripple =
+                    document.createElement(
+                        "span"
+                    );
+
+
+                ripple.className =
+                    "click-ripple";
+
+
+                ripple.style.left =
+                    `${event.clientX}px`;
+
+
+                ripple.style.top =
+                    `${event.clientY}px`;
+
+
+                document.body.appendChild(
+                    ripple
+                );
+
+
+                setTimeout(
+                    ()=>{
+
+                        ripple.remove();
+
+                    },
+                    700
+                );
+
+
+            }
+        );
+
+
+
+        /* =================================================
+           KEYBOARD ARROW
+
+           Arrow Down = slide berikutnya
+           Arrow Up   = slide sebelumnya
+           ================================================= */
+
+        document.addEventListener(
+            "keydown",
+            event=>{
+
+
+                if(
+
+                    event.key === "ArrowDown" ||
+
+                    event.key === "PageDown"
+
+                ){
+
+                    event.preventDefault();
+
+                    nextSection(1);
+
+                }
+
+
+                if(
+
+                    event.key === "ArrowUp" ||
+
+                    event.key === "PageUp"
+
+                ){
+
+                    event.preventDefault();
+
+                    nextSection(-1);
+
+                }
+
+
+            }
+        );
+
+
+
+        /* =================================================
+           FUNGSI PINDAH SLIDE
+           ================================================= */
+
+        function nextSection(direction){
+
+
+            const currentIndex =
+
+                sections.findIndex(
+                    section=>{
+
+
+                        const rect =
+                            section.getBoundingClientRect();
+
+
+                        return(
+
+                            rect.top >=
+                            -window.innerHeight*.25
+
+                            &&
+
+                            rect.top <=
+                            window.innerHeight*.25
+
+                        );
+
+                    }
+                );
+
+
+            const safeIndex =
+
+                currentIndex === -1
+
+                ?
+
+                0
+
+                :
+
+                currentIndex;
+
+
+            const nextIndex =
+
+                Math.max(
+
+                    0,
+
+                    Math.min(
+
+                        sections.length - 1,
+
+                        safeIndex + direction
+
+                    )
+
+                );
+
+
+            sections[nextIndex]
+                .scrollIntoView({
+
+                    behavior:"smooth",
+
+                    block:"start"
+
+                });
+
+        }
+
+
+    }
+
+);
+
+</script>
+
+</body>
+</html>
